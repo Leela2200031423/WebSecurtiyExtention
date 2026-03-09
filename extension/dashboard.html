@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="header-gradient">
+    <div class="dashboard-title">
+      <img src="icons/shield.jpg" alt="icon" class="dashboard-icon" />
+      Security Dashboard
+    </div>
+    <div class="dashboard-status">
+      <span class="status-dot"></span>
+      <span id="status">Data Loaded • Real-time Monitoring Active</span>
+    </div>
+  </div>
+  <div class="dashboard-content">
+    <div class="dashboard-cards">
+      <div class="card safe-card">
+        <div class="card-icon">&#x2714;</div>
+        <div class="card-value" id="safeCount">1</div>
+        <div class="card-label">Safe Connections</div>
+      </div>
+      <div class="card unsafe-card">
+        <div class="card-icon">&#x26A0;</div>
+        <div class="card-value" id="unsafeCount">1</div>
+        <div class="card-label">Unsafe Connections</div>
+      </div>
+      <div class="card total-card">
+        <div class="card-icon">&#x1F4C8;</div>
+        <div class="card-value" id="totalCount">2</div>
+        <div class="card-label">Total Requests</div>
+      </div>
+    </div>
+    <div class="dashboard-row">
+      <div class="overview-card">
+        <div class="overview-title">Security Overview</div>
+        <canvas id="chart" width="180" height="180"></canvas>
+        <div class="chart-legend">
+          <span><span class="legend-dot safe"></span>Safe (50%)</span>
+          <span><span class="legend-dot unsafe"></span>Unsafe (50%)</span>
+        </div>
+      </div>
+      <div class="insights-card">
+        <div class="insights-title">Threat Analysis Insights</div>
+        <div class="insights-status"><b>Current Status:</b> Balanced threat detection with equal safe and unsafe connections.</div>
+        <div class="insights-key"><b>Key Observations:</b>
+          <ul>
+            <li>Recent malware detection at testsafebrowsing.appspot.com</li>
+            <li>Safe Google.com access confirmed</li>
+            <li>Monitoring continues for new threats</li>
+          </ul>
+        </div>
+        <div class="insights-recommend"><b>Recommendation:</b> Continue monitoring and consider implementing additional security measures for enhanced protection.</div>
+      </div>
+    </div>
+    <div class="logs-card">
+      <div class="logs-title"><img src="icons/Log.jpg" class="logs-icon" /> Recent Security Logs</div>
+      <table class="logs-table">
+        <thead>
+          <tr>
+            <th>IP Address</th>
+            <th>URL</th>
+            <th>Status</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="logTable"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="chart.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
